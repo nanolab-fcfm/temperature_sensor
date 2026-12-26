@@ -12,6 +12,7 @@ directly from the KiCad board (`hw/temperature_sensor.kicad_pcb`) with
   src="../assets/3d/temperature_sensor.glb"
   alt="Interactive 3D model of the Temperature Sensor PCB with components"
   camera-controls
+  camera-orbit="20deg 45deg 80%"
   auto-rotate
   touch-action="pan-y"
   environment-image="neutral"
@@ -23,21 +24,21 @@ directly from the KiCad board (`hw/temperature_sensor.kicad_pcb`) with
 </model-viewer>
 
 !!! note "About the model"
-    The board (green soldermask), copper/pads (gold) and the discrete
-    components with KiCad 3D models are shown. The ESP8266, MAX31865 and DS18B20
-    modules use custom footprints with no 3D model assigned, so they appear as
-    their footprint pads without a body. KiCad's GLB export drops component
-    materials (they would render solid white), so component meshes are
-    recoloured by `tools/recolor_glb.py`. Regenerate after a board change (no
-    system install needed — just Docker):
+    The board is shown fully assembled, with the **Wemos D1 mini** (ESP8266) and the **Adafruit MAX31865** breakout plugged in.
+    A generic **3-wire Pt100** probe is connected to the breakout: the two red leads, which are joined at the sensor, go to `F+` and `RTD+`, and the white lead goes to `RTD-`. The DS18B20 plugs into the 3-pin right-angle header `U103`; the probe itself is not drawn.
+    The module models live in `hw/3d/` and are assigned to the custom
+    footprints, so they also appear in KiCad's own 3D viewer. They are generated
+    by `tools/module_models.py`, from the manufacturers' published layouts and KiCad's component
+    library. The D1 mini is drawn as the common version with a
+    shielded ESP-12F module on top and the USB-C port underneath, plugged into female sockets.
+
+    Regenerate the viewer file after a board change with KiCad 10 (which keeps the
+    component colours; `kicad-cli` is inside the KiCad application on macOS):
 
     ```bash
-    docker run --rm -e KICAD9_3DMODEL_DIR=/usr/share/kicad/3dmodels \
-      -v "$PWD":/work -w /work kicad/kicad:9.0 bash -lc \
-      'apt-get update -qq && apt-get install -y --no-install-recommends kicad-packages3d >/dev/null && \
-       kicad-cli pcb export glb -f --include-tracks --include-zones \
-         -o docs/assets/3d/temperature_sensor.glb hw/temperature_sensor.kicad_pcb'
-    python tools/recolor_glb.py docs/assets/3d/temperature_sensor.glb
+    kicad-cli pcb export glb -f --subst-models --include-tracks --include-zones \
+      -D KICAD9_3DMODEL_DIR=/path/to/kicad/3dmodels \
+      -o docs/assets/3d/temperature_sensor.glb hw/temperature_sensor.kicad_pcb
     ```
 
 ## Board files & components

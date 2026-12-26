@@ -33,3 +33,6 @@ fp-info-cache
 # MkDocs build output
 /site
 .cache/
+
+# Uncompressed module models (the .stpz files are tracked)
+hw/3d/*.step
