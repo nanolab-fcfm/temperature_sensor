@@ -315,4 +315,15 @@
 		(remove_unused_layers no)
 		(uuid "06200e00-b583-4376-ba6b-2cc99ae4d976")
 	)
+	(model "${KIPRJMOD}/3d/Wemos_D1_mini.stpz"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

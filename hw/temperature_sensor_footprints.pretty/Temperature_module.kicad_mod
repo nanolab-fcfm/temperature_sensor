@@ -212,4 +212,26 @@
 		(remove_unused_layers no)
 		(uuid "ae8d079e-efab-4e5a-87d4-0cb3ff4f6b1f")
 	)
+	(model "${KIPRJMOD}/3d/Adafruit_MAX31865.stpz"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/3d/Pt100_3wire.stpz"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
