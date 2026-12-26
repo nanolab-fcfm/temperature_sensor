@@ -20,7 +20,7 @@ void setup() {
   Serial.begin(115200);
 
   // Initialize MAX31865
-  max31865.begin(MAX31865_2WIRE);
+  max31865.begin(MAX31865_3WIRE);
 
   Serial.println("ESP8266 is ready.");
   sensors.begin();

@@ -58,7 +58,7 @@ directly from the KiCad board (`hw/temperature_sensor.kicad_pcb`) with
 
 - **ESP8266** microcontroller board (e.g., NodeMCU, Wemos D1)
 - **MAX31865 RTD-to-Digital Converter** breakout module (for PT100 sensor)
-- **PT100 RTD sensor** (3-wire or 4-wire; firmware assumes 2-wire mode)
+- **PT100 RTD sensor** (3-wire; the breakout's jumpers must be set for 3 wires, see [Firmware](firmware.md))
 - **Dallas DS18B20** temperature sensor or module
 - **SPI interconnect** for MAX31865 (MISO, MOSI, SCK, CS)
 - **OneWire bus** connection for DS18B20

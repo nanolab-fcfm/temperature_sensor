@@ -38,7 +38,8 @@ ROSATECH,TSN100,P0000002,1.0.1
 ```
 
 **Key firmware details:**
-- **MAX31865 configuration**: 2-wire mode, RTD nominal resistance 100 Ω (PT100), reference resistor 430 Ω
+- **MAX31865 configuration**: 3-wire mode, RTD nominal resistance 100 Ω (PT100), reference resistor 430 Ω
+- **MAX31865 jumpers**: the breakout must match the 3-wire setting. On the Adafruit board, solder closed the `2/3 Wire` jumper, cut the trace on the left side of the 2-way jumper above `Rref`, and solder closed its right side, labelled `3` ([Adafruit's guide](https://learn.adafruit.com/adafruit-max31865-rtd-pt100-amplifier/rtd-wiring-config))
 - **Timestamp source**: `millis()` wraps every ~49 days
 - **Sensor reading timing**: DS18B20 is sampled after MAX31865; there is no inter-sample delay between the two readings
 - **Buffer handling**: Commands are accumulated character-by-character and processed when the full command string is matched; newlines and carriage returns are ignored
